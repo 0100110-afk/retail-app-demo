@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TH - Đăng nhập</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- ============ MÀN ĐĂNG NHẬP ============ -->
+<div id="loginScreen" class="auth-screen">
+  <img class="auth-logo" src="assets/logo.png" alt="TH">
+
+  <div class="auth-card">
+    <h1 class="auth-title">ĐĂNG NHẬP</h1>
+
+    <div class="form-item">
+      <label class="form-label"><i class="req">*</i> Tên đăng nhập</label>
+      <div class="input-affix">
+        <span class="prefix-icon">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#8c8c8c" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <input id="loginUser" type="text" value="thai.nv2@thmilk.vn" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="form-item">
+      <label class="form-label"><i class="req">*</i> Mật khẩu</label>
+      <div class="input-affix">
+        <span class="prefix-icon">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#8c8c8c" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </span>
+        <input id="loginPass" type="password" value="123456" autocomplete="off">
+        <span class="suffix-icon" id="togglePass" title="Hiện mật khẩu">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8c8c8c" stroke-width="1.6">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            <line x1="3" y1="21" x2="21" y2="3"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="captcha-box">
+      <div class="captcha-head">Xác thực CAPTCHA</div>
+      <div class="captcha-body">
+        <div class="captcha-img">
+          <span class="c-ch" style="transform:rotate(-4deg) translateY(-2px);font-weight:700">B</span>
+          <span class="c-ch" style="transform:rotate(10deg) translateY(-9px);font-weight:300">T</span>
+          <span class="c-ch" style="transform:rotate(-14deg) translateY(9px);font-weight:400">K</span>
+          <span class="c-ch" style="transform:rotate(6deg) translateY(11px);font-weight:400">G</span>
+          <span class="c-ch" style="transform:rotate(-2deg) translateY(-4px);font-weight:800">2</span>
+          <span class="c-ch" style="transform:rotate(12deg) translateY(-8px);font-weight:300">Q</span>
+          <svg class="captcha-noise" viewBox="0 0 240 78" preserveAspectRatio="none">
+            <path d="M0 58 C40 46, 80 66, 120 52 S200 40, 240 56" stroke="#b9b2ab" stroke-width="1" fill="none"/>
+            <path d="M0 22 C50 34, 90 12, 130 26 S210 34, 240 18" stroke="#c4bdb6" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="captcha-input-row">
+          <input id="captchaInput" type="text" placeholder="Enter CAPTCHA text" maxlength="6" autocomplete="off">
+          <span class="captcha-reload" id="captchaReload" title="Đổi mã">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#8c8c8c" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/>
+            </svg>
+          </span>
+        </div>
+        <button id="captchaVerify" class="btn-verify" disabled>Xác thực</button>
+        <div id="captchaMsg" class="captcha-msg"></div>
+      </div>
+    </div>
+
+    <button id="btnLogin" class="btn-auth" disabled>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2">
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+      </svg>
+      Đăng nhập
+    </button>
+
+    <div id="loginError" class="login-error"></div>
+    <div class="login-forgot"><a href="#/auth/password/expired">Quên mật khẩu?</a></div>
+  </div>
+</div>
+
+<!-- ============ MÀN TẠO MẬT KHẨU MỚI ============ -->
+<div id="pwdScreen" class="auth-screen" style="display:none">
+  <img class="auth-logo" src="assets/logo.png" alt="TH">
+
+  <div class="auth-card">
+    <h1 class="auth-title">TẠO MẬT KHẨU MỚI</h1>
+    <p class="auth-note">Mật khẩu của bạn đã hết hạn, vui lòng tạo mật khẩu mới để tiếp tục đăng nhập</p>
+
+    <div class="form-item">
+      <label class="form-label"><i class="req">*</i> Mật khẩu hiện tại</label>
+      <div class="input-affix">
+        <span class="prefix-icon">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#8c8c8c" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </span>
+        <input type="password" autocomplete="off">
+        <span class="suffix-icon">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8c8c8c" stroke-width="1.6">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="21" x2="21" y2="3"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="form-item">
+      <label class="form-label"><i class="req">*</i> Mật khẩu mới</label>
+      <div class="input-affix">
+        <span class="prefix-icon">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#8c8c8c" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </span>
+        <input type="password" autocomplete="off">
+        <span class="suffix-icon">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8c8c8c" stroke-width="1.6">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="21" x2="21" y2="3"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="form-item">
+      <label class="form-label"><i class="req">*</i> Nhập mật khẩu mới</label>
+      <div class="input-affix">
+        <span class="prefix-icon">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#8c8c8c" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </span>
+        <input type="password" autocomplete="off">
+        <span class="suffix-icon">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8c8c8c" stroke-width="1.6">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="21" x2="21" y2="3"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <button class="btn-auth">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2">
+        <path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/>
+      </svg>
+      Xác nhận
+    </button>
+    <button class="btn-auth-ghost" onclick="go('#/auth/login')">Quay lại</button>
+  </div>
+</div>
+
+<!-- ============ KHUNG ỨNG DỤNG ============ -->
+<div id="appShell" class="app-shell" style="display:none">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><img src="assets/logo.png" alt="TH"></div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="sidebar-collapse" id="btnCollapse" title="Thu gọn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#595959" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="top-tab">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/>
+          </svg>
+          Thiết bị
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="bell">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#595959" stroke-width="1.7">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+          </svg>
+        </span>
+        <span class="user-box">
+          <span class="avatar"></span>
+          <span class="user-name">Nguyễn Văn</span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#595959" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </div>
+    </header>
+
+    <main class="content" id="pageContent"></main>
+
+    <footer class="footer">©2026 TH. All rights reserved.</footer>
+  </div>
+</div>
+
+<div id="drawerRoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/drawers.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/items.js"></script>
+<script src="js/pages/tickets.js"></script>
+<script src="js/pages/fees.js"></script>
+<script src="js/pages/settlement.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/router.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" width="300" height="320">
+  <!-- Chữ TH + ngôi sao vàng -->
+  <g fill="#123f74" font-family="Georgia,'Times New Roman',serif" font-weight="700">
+    <text x="150" y="118" font-size="128" text-anchor="middle" letter-spacing="2">TH</text>
+  </g>
+  <g transform="translate(228 30)">
+    <g fill="#d4a531">
+      <ellipse cx="0" cy="0" rx="26" ry="7" transform="rotate(-18)"/>
+      <ellipse cx="0" cy="0" rx="20" ry="6" transform="rotate(28)"/>
+      <ellipse cx="0" cy="0" rx="16" ry="5" transform="rotate(72)"/>
+      <ellipse cx="0" cy="0" rx="14" ry="5" transform="rotate(-62)"/>
+    </g>
+    <circle cx="0" cy="0" r="4" fill="#b8862a"/>
+  </g>
+
+  <!-- true -->
+  <text x="150" y="216" text-anchor="middle" fill="#6fc7ee"
+        font-family="'Trebuchet MS',Verdana,sans-serif" font-size="96" font-weight="400">true</text>
+
+  <!-- MILK -->
+  <text x="150" y="300" text-anchor="middle" fill="#6fc7ee"
+        font-family="'Trebuchet MS',Verdana,sans-serif" font-size="84" font-weight="400" letter-spacing="4">MILK</text>
+</svg>
