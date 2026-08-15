@@ -50,32 +50,9 @@ const MI = {
   ph:    '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="#bfbfbf"/><rect x="14" y="18" width="72" height="52" fill="#fff"/><circle cx="34" cy="36" r="7" fill="#bfbfbf"/><path d="M22 66l18-22 12 14 8-8 18 16z" fill="#bfbfbf"/></svg>'
 };
 
-/* Ảnh mô phỏng (không có ảnh chụp thật trong bản demo tĩnh) */
-function mPhoto(kind){
-  if(!kind || kind === 'ph') return `<div class="m-thumb">${MI.ph}</div>`;
-  return `<div class="m-thumb">${mFridgeSvg(kind)}</div>`;
-}
-function mFridgeSvg(kind){
-  const tone = { tu1:'#8fb7d9', tu2:'#7fa9c6', tu3:'#a9c4d6', tu4:'#b9c9cf', tu5:'#93b3cc',
-                 bc1:'#b6b0a6', bc2:'#c9ccd0', bc3:'#a8bccb' }[kind] || '#9db4c7';
-  return `<svg viewBox="0 0 100 130" preserveAspectRatio="none">
-    <rect width="100" height="130" fill="${tone}"/>
-    <rect x="10" y="8" width="80" height="114" fill="#e9f1f6" opacity=".82"/>
-    <rect x="14" y="14" width="72" height="16" fill="#fff" opacity=".9"/>
-    <rect x="14" y="36" width="72" height="4" fill="#c7d4dc"/>
-    <rect x="14" y="60" width="72" height="4" fill="#c7d4dc"/>
-    <rect x="14" y="84" width="72" height="4" fill="#c7d4dc"/>
-    <rect x="18" y="42" width="9" height="16" rx="2" fill="#fff"/>
-    <rect x="31" y="42" width="9" height="16" rx="2" fill="#f3d9a0"/>
-    <rect x="44" y="42" width="9" height="16" rx="2" fill="#fff"/>
-    <rect x="57" y="42" width="9" height="16" rx="2" fill="#cfe3ef"/>
-    <rect x="18" y="66" width="9" height="16" rx="2" fill="#cfe3ef"/>
-    <rect x="31" y="66" width="9" height="16" rx="2" fill="#fff"/>
-    <rect x="44" y="66" width="9" height="16" rx="2" fill="#e8b9b0"/>
-    <rect x="18" y="90" width="9" height="16" rx="2" fill="#fff"/>
-    <rect x="31" y="90" width="9" height="16" rx="2" fill="#bcd7c4"/>
-    <rect x="0" y="118" width="100" height="12" fill="rgba(0,0,0,.35)"/>
-  </svg>`;
+/* Ảnh thiết bị: bản demo không có ảnh thật nên luôn dùng ô xám giống app thật */
+function mPhoto(){
+  return `<div class="m-thumb">${MI.ph}</div>`;
 }
 
 /* ---------------- Trạng thái ứng dụng ---------------- */

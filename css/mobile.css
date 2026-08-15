@@ -48,12 +48,9 @@ input,textarea{font:inherit;}
   border-radius:48px;box-shadow:0 22px 66px rgba(0,0,0,.45);
   transform:scale(var(--m-scale));transform-origin:center center;
 }
-@media (max-width:520px){
-  body{display:block;background:var(--m-bg);overflow:visible;}
-  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none;transform:none;}
-}
+/* Bản cho điện thoại thật nằm ở @media cuối file. */
 
-/* ===== Thanh trạng thái iOS (giả lập) =====
+/* ===== Thanh trạng thái iOS (giả lập - chỉ hiện khi xem trên máy tính) =====
    đo: navy tổng 90 => status 48 + nav 42;
         giờ 11.3->24.1; dòng "◀ TH TrueMilk" 33->41; icon phải cách lề 33 */
 .m-status{
@@ -83,7 +80,7 @@ input,textarea{font:inherit;}
 .m-nav-back{width:28.5px;height:28.5px;display:flex;align-items:center;justify-content:center;}
 .m-nav-title{
   position:absolute;left:0;right:0;text-align:center;
-  font-size:20px;font-weight:500;pointer-events:none;
+  font-size:18px;font-weight:500;pointer-events:none;
 }
 .m-nav-pill{
   margin-left:auto;display:flex;align-items:center;
@@ -112,7 +109,7 @@ input,textarea{font:inherit;}
 }
 .m-tab{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:4.5px;
-  font-size:11px;line-height:13px;color:#1f1f1f;
+  font-size:12px;line-height:14px;color:#1f1f1f;
 }
 .m-tab.active{color:var(--m-blue);}
 .m-tab .m-tab-ico{height:18.5px;display:flex;align-items:center;}
@@ -152,10 +149,11 @@ input,textarea{font:inherit;}
   background:#fff;display:flex;align-items:center;gap:11px;padding:0 16.5px;height:83.5px;
 }
 .m-brand img{height:34px;}
-.m-brand .bn{font-size:27px;font-weight:700;line-height:1.1;}
-.m-brand .bs{font-size:15px;font-weight:600;line-height:1.3;margin-top:2px;}
+.m-brand .bn{font-size:20px;font-weight:700;line-height:1.1;}
+.m-brand .bs{font-size:14px;font-weight:600;line-height:1.3;margin-top:2px;}
 .m-brand .bell{margin-left:auto;color:var(--m-blue);}
-.m-banner{display:block;width:100%;height:362px;}
+.m-banner{display:block;width:100%;height:362px;background:var(--m-ph);overflow:hidden;}
+.m-banner > svg{width:100%;height:100%;display:block;}
 .m-grid-card{
   background:#fff;border-radius:var(--m-r);margin:0 12px;padding:18.5px 13px 22px;
   display:flex;flex-wrap:wrap;justify-content:center;
@@ -163,7 +161,7 @@ input,textarea{font:inherit;}
 }
 .m-app{
   flex:0 0 25%;display:flex;flex-direction:column;align-items:center;gap:7.5px;
-  font-size:13px;line-height:16.5px;white-space:nowrap;
+  font-size:12px;line-height:15px;white-space:nowrap;
 }
 .m-app .ico{
   width:47px;height:47px;border-radius:50%;background:#ececec;
@@ -186,7 +184,7 @@ input,textarea{font:inherit;}
   flex:0 0 auto;width:20px;height:20px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;color:#16a34a;margin-top:1px;
 }
-.m-kv{display:flex;align-items:center;gap:9px;font-size:15px;line-height:22.4px;}
+.m-kv{display:flex;align-items:center;gap:9px;font-size:14px;line-height:22.4px;}
 .m-kv .k{color:var(--m-muted);display:flex;align-items:center;gap:6.5px;flex:1;min-width:0;}
 .m-kv .k svg{flex:0 0 auto;}
 .m-kv .v{font-weight:700;text-align:right;white-space:nowrap;}
@@ -276,10 +274,10 @@ input,textarea{font:inherit;}
 .m-tk-card{flex:1;min-width:0;background:#fff;border-radius:var(--m-r);padding:13px 13px 9px;}
 .m-tk-head{display:flex;align-items:baseline;gap:9px;margin-bottom:13px;}
 .m-tk-name{font-size:18px;font-weight:700;line-height:22px;flex:1;min-width:0;}
-.m-tk-group{font-size:15px;color:var(--m-muted);white-space:nowrap;}
+.m-tk-group{font-size:14px;color:var(--m-muted);white-space:nowrap;}
 .m-tk-body{display:flex;gap:18.5px;}
 .m-tk-rows{flex:1;min-width:0;}
-.m-row{display:flex;gap:9px;font-size:15px;line-height:22.4px;}
+.m-row{display:flex;gap:9px;font-size:14px;line-height:22.4px;}
 .m-row .k{color:var(--m-muted);flex:0 0 auto;}
 .m-row .v{margin-left:auto;text-align:right;font-weight:700;}
 
@@ -329,7 +327,7 @@ input,textarea{font:inherit;}
 @keyframes mSheetUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
 .m-sheet.tall{top:44px;}
 .m-grab{width:41.5px;height:4.5px;border-radius:2px;background:#d5d7da;margin:10px auto 0;}
-.m-sheet-title{text-align:center;font-size:20px;font-weight:500;padding:13px 16.5px 5.5px;}
+.m-sheet-title{text-align:center;font-size:18px;font-weight:500;padding:13px 16.5px 5.5px;}
 .m-sheet-body{flex:1;overflow-y:auto;padding:5.5px 16.5px 17.5px;}
 .m-sheet-foot{padding:11px 16.5px 15.5px;display:flex;gap:13px;}
 
@@ -397,10 +395,10 @@ input,textarea{font:inherit;}
 .m-photo svg{width:100%;height:100%;display:block;}
 .m-vendor{display:flex;align-items:center;gap:13px;}
 .m-avatar{
-  width:71.5px;height:71.5px;border-radius:50%;background:#3f7ef0;
-  display:flex;align-items:end;justify-content:center;overflow:hidden;flex:0 0 71.5px;
+  width:71.5px;height:71.5px;border-radius:50%;background:var(--m-ph);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 71.5px;
 }
-.m-avatar svg{width:71.5px;height:71.5px;}
+.m-avatar svg{width:100%;height:100%;display:block;}
 .m-stars{font-size:23px;letter-spacing:2px;line-height:1;}
 .m-cost{display:flex;font-size:16px;padding:5.5px 0;}
 .m-cost .v{margin-left:auto;}
@@ -438,3 +436,31 @@ input,textarea{font:inherit;}
 .m-tl-item:last-child .m-tl-dot::after{display:none;}
 .m-tl-txt{flex:1;font-size:16px;color:var(--m-muted);padding-top:1px;}
 .m-tl-item.on .m-tl-txt{color:var(--m-blue);font-weight:700;}
+
+/* Trên điện thoại thật: bỏ hết phần giao diện giả lập (thanh trạng thái, vạch
+   home) vì máy đã có sẵn, và chừa đúng vùng an toàn bằng env(safe-area-inset-*).
+   Thêm vào màn hình chính rồi mở từ icon thì vùng nội dung đúng bằng app thật. */
+@media (max-width:520px){
+  body{display:block;background:var(--m-bg);overflow:visible;}
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none;transform:none;}
+
+  .m-status{display:none;}
+  .m-home-bar{display:none;}
+
+  .m-nav{
+    flex:0 0 auto;
+    height:calc(42px + env(safe-area-inset-top));
+    padding-top:env(safe-area-inset-top);
+  }
+  .m-nav.plain{
+    height:calc(42px + env(safe-area-inset-top));
+    background:var(--m-navy);
+  }
+  .m-tabbar{
+    flex:0 0 auto;
+    height:calc(53px + env(safe-area-inset-bottom));   /* 87 - 34 vùng an toàn (đo) */
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .m-sheet.tall{top:calc(40px + env(safe-area-inset-top));}
+  .m-footbar{padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+}

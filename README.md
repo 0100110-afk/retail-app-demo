@@ -5,7 +5,14 @@ Không có server, không có database — toàn bộ dữ liệu fix cứng tro
 
 ## Cách chạy
 
-**Mở trực tiếp:** giải nén rồi double-click `index.html`.
+**Mở trực tiếp:** giải nén rồi double-click `index.html` (bản web) hoặc `mobile.html`
+(bản mobile). Ở màn đăng nhập bản web có nút **Xem bản mobile** để chuyển sang.
+
+**Xem trên điện thoại thật:** đưa lên GitHub Pages (hoặc chạy `python -m http.server 8000`
+rồi vào `http://<IP máy tính>:8000` khi cùng mạng Wi-Fi), mở link bằng điện thoại rồi
+bấm **Xem bản mobile** ở cuối màn đăng nhập. Nên bấm tiếp **Thêm vào màn hình chính**
+và mở từ icon: khi đó chạy toàn màn hình, không còn thanh Safari, vùng nội dung đúng
+bằng app thật.
 
 **Lấy link web qua GitHub:**
 1. github.com → **New** → đặt tên repo → chọn **Public** → **Create repository**
@@ -78,7 +85,8 @@ Chi phí di chuyển, Toạ độ.
 
 ## Bản mobile (`mobile.html`)
 
-Mở thẳng `mobile.html`. Đây là **ứng dụng khác**, không phải bản responsive của
+Mở thẳng `mobile.html`, hoặc bấm nút **Xem bản mobile** ở cuối màn đăng nhập của
+bản web. Đây là **ứng dụng khác**, không phải bản responsive của
 `index.html`: nó mô phỏng Zalo Mini App chạy trong ứng dụng TH TrueMilk, nên có
 thanh trạng thái iOS giả lập, header navy `··· | ✕` và thanh tab 5 mục ở đáy.
 
@@ -220,7 +228,27 @@ Loạt ảnh `870 x 1883` dùng ở các lần đo trước chính là loạt g�
 
 > **Đã sửa một lần đo sai.** Ở một bản trước, loạt 870px bị nhận nhầm là máy 390pt nên
 > chia cho 2.2308; toàn bộ token khi đó nhỏ hơn thực tế **9.74%** và đã được nhân lại
-> `1.0974` trong bản này.
+> `1.0974`.
+
+### Cỡ chữ đo bằng cách so bề rộng chuỗi
+
+Cỡ chữ suy từ chiều cao nét chữ có sai số lớn với chữ tiếng Việt có dấu, nên được đo
+lại bằng cách **so bề rộng cùng một chuỗi** giữa ảnh chụp bản demo và ảnh chụp app thật
+trên **cùng một máy** (cùng font SF Pro của iOS):
+
+| Chuỗi | Demo | App thật | Kết quả |
+|---|---|---|---|
+| "Mã thiết bị" | 70.0 | 65.7 | dòng thông tin 15 -> **14** |
+| "348012818" | 82.3 | 76.0 | (xác nhận lại 14) |
+| "Danh sách thiết bị" | 158.3 | 145.0 | tiêu đề nav 20 -> **18** |
+| "Trang chủ" | 51.0 | 54.7 | nhãn tab 11 -> **12** |
+| "THFC" | 69.3 | 51.0 | 27 -> **20** |
+| Slogan THFC | 253 | 241 | 15 -> **14** |
+| "Chương trình" | 77 | 72 | 13 -> **12** |
+| "Tủ Kem 500L" | 111.7 | 110.0 | 18 giữ nguyên |
+
+Khối hộp thì đã khớp sẵn: thẻ thiết bị 165 / 166, thanh tab 86 / 87, chiều cao dòng
+22 / 22.3.
 
 Một số mốc đã đo (đơn vị px CSS):
 
@@ -275,3 +303,32 @@ này giữ nguyên nên tên cửa hàng không khớp tên khách hàng.
 Tổng số thiết bị hiện ở đầu danh sách nằm trong `MDEV_TOTAL` (`js/data-mobile.js`),
 hiện đang để `10054` -> hiển thị `10.054 thiết bị`. Khi đang tìm kiếm, dòng này được
 thay bằng *Tìm thấy N thiết bị*.
+
+
+## Chạy trên điện thoại thật
+
+Khi bề ngang màn hình <= 520px (tức đang mở trên điện thoại), `@media` ở cuối
+`css/mobile.css` sẽ **tắt toàn bộ phần giao diện giả lập** vì máy đã có sẵn:
+
+- ẩn thanh trạng thái giả (`.m-status`) - trước đó bị chồng lên thanh thật của iPhone
+- ẩn vạch home giả (`.m-home-bar`)
+- thanh nav và thanh tab dùng `env(safe-area-inset-top / bottom)` để chừa đúng vùng
+  an toàn: nav `42 + inset-top`, tab bar `53 + inset-bottom` (53 = 87 - 34 vùng an toàn)
+
+Mở trên máy tính thì vẫn giữ khung điện thoại giả lập như cũ.
+
+`mobile.html` có các thẻ `apple-mobile-web-app-capable` và
+`apple-mobile-web-app-status-bar-style=black-translucent`, nên khi **Thêm vào màn hình
+chính** rồi mở từ icon sẽ chạy toàn màn hình: không còn thanh địa chỉ và thanh công cụ
+Safari, vùng nội dung trở lại đúng **749px** như app thật (trong Safari thường chỉ còn
+khoảng 569px vì bị 2 thanh của trình duyệt chiếm chỗ).
+
+## Hình ảnh trong bản demo
+
+Bản demo **không có ảnh gốc** của app thật, nên tất cả vị trí ảnh đều dùng **ô xám kèm
+icon ảnh** đúng như app thật đang hiển thị: ảnh thiết bị, ảnh tình trạng hư hỏng, ảnh
+bìa trang chủ, avatar nhà cung cấp. Các hình vẽ tay bằng SVG trước đây (cánh đồng hoa
+hướng dương, hình tủ lạnh, hình người) đã bỏ hết vì nhìn rất giả.
+
+Nếu có file ảnh thật (ảnh bìa trang chủ chẳng hạn), bỏ vào `assets/` rồi sửa
+`mBannerSvg()` trong `js/mobile/screens.js` thành thẻ `<img>` là xong.

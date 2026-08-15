@@ -122,3 +122,11 @@ svg{display:block;}
 .btn-auth-ghost:hover{border-color:var(--indigo);color:var(--indigo);}
 .login-error{color:#ff4d4f;font-size:12px;min-height:18px;margin-top:8px;text-align:center;}
 .login-forgot{text-align:right;margin-top:6px;font-size:14px;}
+
+/* Nút mở bản mobile (mobile.html) từ màn đăng nhập bản web */
+.btn-mobile{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:18px;padding:9px 12px;border:1px solid #d9dee5;border-radius:6px;
+  color:#6366f1;font-size:14px;text-decoration:none;background:#f8fafc;
+}
+.btn-mobile:hover{background:#eef2ff;border-color:#c7cdfb;}

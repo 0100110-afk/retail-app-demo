@@ -42,38 +42,9 @@ function mScreenHome(){
   };
 }
 
-/* Ảnh bìa cánh đồng hoa hướng dương - vẽ bằng SVG, không có ảnh gốc */
+/* Ảnh bìa: bản demo không có ảnh gốc nên dùng ô xám như khung ảnh của app */
 function mBannerSvg(){
-  let flowers = '';
-  for(let r = 0; r < 7; r++){
-    const y = 163 + r * 13;
-    const rr = 3 + r * 0.8;
-    for(let c = 0; c < 16; c++){
-      const x = 4 + c * 25 + (r % 2 ? 11 : 0) + (c - 8) * r * 1.5;
-      if(x > 182 && x < 208 && r < 4) continue;   /* chừa lối đi giữa */
-      flowers += `<circle cx="${x.toFixed(0)}" cy="${y}" r="${rr.toFixed(1)}" fill="#f5c518"/>`
-              +  `<circle cx="${x.toFixed(0)}" cy="${y}" r="${(rr*0.45).toFixed(1)}" fill="#7a5b1a"/>`;
-    }
-  }
-  return `<svg class="m-banner" viewBox="0 0 390 330" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#8ec5ef"/><stop offset="1" stop-color="#dff0fb"/>
-      </linearGradient>
-    </defs>
-    <rect width="390" height="330" fill="url(#sky)"/>
-    <ellipse cx="82" cy="58" rx="73" ry="25" fill="#fff" opacity=".55"/>
-    <ellipse cx="274" cy="38" rx="91" ry="21" fill="#fff" opacity=".45"/>
-    <rect y="146" width="390" height="38" fill="#7fae5a"/>
-    <path d="M274 146h116v33H274z" fill="#6ea24e"/>
-    <g fill="#e8ecef">
-      <path d="M0 115h173v33H0z"/><path d="M0 109l86-13 87 13z"/>
-    </g>
-    <g fill="#c9d2d8"><path d="M0 128h173v6H0z"/></g>
-    <rect y="179" width="390" height="151" fill="#5f8f3f"/>
-    <path d="M180 179h31l15 151h-64z" fill="#b4633a"/>
-    ${flowers}
-  </svg>`;
+  return `<div class="m-banner">${MI.ph}</div>`;
 }
 
 /* ---------------- 3. Danh sách thiết bị ---------------- */
@@ -265,7 +236,7 @@ function mStars(n){
 function mPhotoList(list, tall){
   if(!list || !list.length) return '';
   return `<div class="m-photos">${list.map(k =>
-    `<div class="m-photo ${tall ? 'lg' : ''}">${mFridgeSvg(k)}</div>`).join('')}</div>`;
+    `<div class="m-photo ${tall ? 'lg' : ''}">${MI.ph}</div>`).join('')}</div>`;
 }
 
 function mScreenTicketDetail(ma){
@@ -414,15 +385,7 @@ function mScreenTicketDetail(ma){
 }
 
 function mAvatarSvg(){
-  return `<svg viewBox="0 0 80 80" width="71" height="71">
-    <circle cx="40" cy="40" r="40" fill="#3f7ef0"/>
-    <path d="M40 44c-11 0-20 7-20 16v20h40V60c0-9-9-16-20-16z" fill="#2f6ad8"/>
-    <path d="M28 62c0-7 5-12 12-12s12 5 12 12v18H28z" fill="#eaf1fb"/>
-    <circle cx="40" cy="34" r="14" fill="#f6cfae"/>
-    <path d="M26 30c0-9 6-14 14-14s14 5 14 14c0 2-1 3-2 3 0-6-4-8-12-8s-12 2-12 8c-1 0-2-1-2-3z" fill="#1f2937"/>
-    <circle cx="35" cy="35" r="1.6" fill="#1f2937"/><circle cx="45" cy="35" r="1.6" fill="#1f2937"/>
-    <path d="M36 41a5 5 0 0 0 8 0" stroke="#c98a6a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  </svg>`;
+  return MI.ph;   /* không có ảnh thật -> ô xám */
 }
 
 /* ---------------- 6. Hồ sơ ---------------- */
